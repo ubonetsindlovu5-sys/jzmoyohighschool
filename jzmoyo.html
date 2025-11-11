@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>JZ MOYO HIGH SCHOOL</title>
+  <style>
+    :root{
+      --green:#167c41;
+      --green-dark:#0e5a2e;
+      --green-light:#e6f4ec;
+      --text:#1d1f21;
+      --muted:#5d6b66;
+      --bg:#ffffff;
+      --card:#ffffff;
+      --border:#dfe7e3;
+      --focus:#12a36b;
+      --danger:#c62828;
+      --warning:#b26a00;
+      --info:#1e88e5;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.5}
+    a{color:var(--green-dark);text-decoration:none}
+    a:hover{text-decoration:underline}
+    header{
+      background:linear-gradient(135deg,var(--green) 0%, var(--green-dark) 100%);
+      color:#fff;
+    }
+    .container{max-width:1100px;margin:0 auto;padding:0 16px}
+    .topbar{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{
+      width:44px;height:44px;border-radius:50%;
+      background:#fff;color:var(--green-dark);display:grid;place-items:center;
+      font-weight:800
+    }
+    nav{display:flex;gap:14px;flex-wrap:wrap}
+    nav a{
+      color:#fff;padding:8px 12px;border-radius:8px
+    }
+    nav a.active, nav a:hover{
+      background:rgba(255,255,255,0.15)
+    }
+    .hero{
+      padding:36px 0 28px
+    }
+    .hero h1{margin:0;font-size:2rem}
+    .hero p{margin:8px 0 0;opacity:.95}
+    main{padding:20px 0 48px}
+    .grid{
+      display:grid;gap:16px;
+      grid-template-columns:repeat(12,1fr)
+    }
+    .card{
+      background:var(--card);border:1px solid var(--border);border-radius:12px;
+      padding:16px; box-shadow:0 1px 2px rgba(0,0,0,0.04)
+    }
+    .span-6{grid-column:span 6}
+    .span-12{grid-column:span 12}
+    @media (max-width:800px){
+      .span-6{grid-column:span 12}
+      nav{width:100%}
+    }
+    h2{margin:0 0 10px}
+    .muted{color:var(--muted);font-size:.95rem}
+    .btn{
+      appearance:none;border:none;background:var(--green);color:#fff;
+      padding:10px 14px;border-radius:10px;cursor:pointer;font-weight:600
+    }
+    .btn:hover{background:var(--green-dark)}
+    .btn.secondary{background:var(--green-light);color:var(--green-dark);border:1px solid var(--border)}
+    .btn.warning{background:var(--warning)}
+    .btn.danger{background:var(--danger)}
+    .btn.info{background:var(--info)}
+    .btn.small{padding:6px 10px;font-size:.9rem}
+    .row{display:flex;gap:10px;flex-wrap:wrap}
+    .input{
+      display:flex;flex-direction:column;gap:6px;margin-bottom:12px
+    }
+    label{font-weight:600}
+    input, select, textarea{
+      width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--border);
+      outline:none;background:#fff
+    }
+    input:focus, select:focus, textarea:focus{border-color:var(--focus);box-shadow:0 0 0 3px rgba(18,163,107,0.15)}
+    .note{background:var(--green-light);border-left:4px solid var(--green);padding:10px;border-radius:8px;color:var(--green-dark)}
+    .hidden{display:none !important}
+    .table{width:100%;border-collapse:collapse}
+    .table th,.table td{border-bottom:1px solid var(--border);padding:8px;text-align:left}
+    footer{border-top:1px solid var(--border);padding:16px 0;color:var(--muted)}
+    .pill{display:inline-block;background:var(--green-light);color:var(--green-dark);padding:2px 8px;border-radius:999px;font-size:.8rem}
+    .status-ok{color:var(--green-dark)}
+    .status-warn{color:var(--warning)}
+    .status-err{color:var(--danger)}
+    .link-like{color:var(--green-dark);text-decoration:underline;cursor:pointer}
+    .center{text-align:center}
+    /* Modal */
+    .modal{
+      position:fixed;inset:0;background:rgba(0,0,0,0.5);
+      display:none;align-items:center;justify-content:center;padding:16px;z-index:50
+    }
+    .modal.show{display:flex}
+    .modal .dialog{background:#fff;border-radius:12px;max-width:620px;width:100%;padding:16px;border:1px solid var(--border)}
+    /* Mobile tweaks */
+    .stack-sm{display:grid;gap:10px;grid-template-columns:1fr}
+    .kbd{font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;background:#f3f4f4;border:1px solid #e1e4e3;border-radius:6px;padding:1px 6px}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="topbar">
+        <div class="brand">
+          <div class="logo">JZ</div>
+          <div>
+            <div style="font-weight:800;font-size:1.1rem">J.Z MOYO ZIMFEP HIGH SCHOOL</div>
+            <div class="muted" style="font-size:.9rem">Emthonjeni wolwazi</div>
+          </div>
+        </div>
+        <nav>
+          <a href="#" data-route="home" class="active">Home</a>
+          <a href="#" data-route="apply">Online Application</a>
+          <a href="#" data-route="portal">Student Results</a>
+        </nav>
+      </div>
+      <div class="hero">
+        <div class="container">
+          <h1>JZ MOYO HIGH SCHOOL</h1>
+          <p>Official school website. Apply for admission, and securely view end-of-term results.</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Home -->
+    <section id="view-home" class="grid">
+      <div class="card span-6">
+        <h2>Online Application</h2>
+        <p class="muted">Apply for Form 1 to Form 6. Upload the right documents based on your Form.</p>
+        <div class="note">Tip: Have your results or report card images ready to upload.</div>
+        <div style="margin-top:10px">
+          <button class="btn" data-route="apply">Start Application</button>
+        </div>
+      </div>
+      <div class="card span-6">
+        <h2>Student Results Portal</h2>
+        <p class="muted">Students can view results using their Student ID and password.</p>
+        <div class="note">For privacy, keep your credentials safe. Contact the office if you forget them.</div>
+        <div style="margin-top:10px">
+          <button class="btn" data-route="portal">Open Results Portal</button>
+        </div>
+      </div>
+      <div class="card span-12">
+        <h2>About the School</h2>
+        <p>J.Z MOYO ZIMFEP High School is committed to academic excellence and holistic education.</p>
+      </div>
+    </section>
+
+    <!-- Application -->
+    <section id="view-apply" class="hidden">
+      <div class="card">
+        <h2>Online Application Form</h2>
+        <p class="muted">Complete your details. Fields marked with * are required.</p>
+        <form id="application-form">
+          <div class="grid">
+            <div class="span-6 input">
+              <label for="firstName">First Name *</label>
+              <input id="firstName" name="firstName" required />
+            </div>
+            <div class="span-6 input">
+              <label for="surname">Surname *</label>
+              <input id="surname" name="surname" required />
+            </div>
+            <div class="span-6 input">
+              <label for="dob">Date of Birth *</label>
+              <input type="date" id="dob" name="dob" required />
+            </div>
+            <div class="span-6 input">
+              <label for="phone">Phone Number *</label>
+              <input type="tel" id="phone" name="phone" required placeholder="+263..." />
+            </div>
+            <div class="span-12 input">
+              <label for="address">Address *</label>
+              <textarea id="address" name="address" rows="2" required></textarea>
+            </div>
+            <div class="span-6 input">
+              <label for="formLevel">Applying For (Form) *</label>
+              <select id="formLevel" name="formLevel" required>
+                <option value="">Select Form</option>
+                <option value="Form 1">Form 1</option>
+                <option value="Form 2">Form 2</option>
+                <option value="Form 3">Form 3</option>
+                <option value="Form 4">Form 4</option>
+                <option value="Lower 6">Lower 6</option>
+                <option value="Upper 6">Upper 6</option>
+              </select>
+            </div>
+            <div class="span-12 input">
+              <label for="resultsUpload">Upload Required Documents *</label>
+              <input type="file" id="resultsUpload" name="resultsUpload" accept=".jpg,.jpeg,.png,.pdf" multiple required />
+              <div id="uploadHelp" class="muted"></div>
+              <div class="note" id="formUploadNote">Please select a Form to see required uploads.</div>
+            </div>
+          </div>
+          <div class="row">
+            <button class="btn" type="submit">Submit Application</button>
+            <button class="btn secondary" type="reset">Reset</button>
+          </div>
+        </form>
+      </div>
+      <div class="card">
+        <h3>What to Upload</h3>
+        <ul>
+          <li><span class="pill">Form 1</span> Upload Grade 7 results.</li>
+          <li><span class="pill">Form 2–4</span> Upload report card images.</li>
+          <li><span class="pill">Lower 6</span> Upload Form 4 results (O-Level).</li>
+          <li><span class="pill">Upper 6</span> Usually needs Lower 6 report; confirm with office.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Student Results Portal -->
+    <section id="view-portal" class="hidden">
+      <div class="grid">
+        <div class="card span-6">
+          <h2>Student Login</h2>
+          <form id="student-login-form">
+            <div class="input">
+              <label for="studentId">Student ID *</label>
+              <input id="studentId" required />
+            </div>
+            <div class="input">
+              <label for="studentPassword">Password *</label>
+              <input id="studentPassword" type="password" required />
+            </div>
+            <button class="btn" type="submit">View Results</button>
+          </form>
+          <div id="loginMessage" class="muted" style="margin-top:10px"></div>
+        </div>
+        <div class="card span-6 hidden" id="student-results-card">
+          <h2>Your Results</h2>
+          <div id="student-info" class="muted"></div>
+          <table class="table" id="results-table">
+            <thead><tr><th>#</th><th>Subject</th><th>Mark</th><th>Symbol</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Admin Modal (hidden entry) -->
+  <div class="modal" id="adminModal">
+    <div class="dialog">
+      <div class="row" style="justify-content:space-between;align-items:center">
+        <h2 style="margin:0">Administrator Portal</h2>
+        <button class="btn secondary small" id="closeAdmin">Close</button>
+      </div>
+      <div class="muted" style="margin:6px 0 12px">Manage students and results. Import/export with MS Access via CSV/JSON.</div>
+
+      <div class="card" style="margin-bottom:10px">
+        <h3 style="margin-top:0">Quick Actions</h3>
+        <div class="row">
+          <button class="btn info small" id="btnExportJSON">Export JSON</button>
+          <button class="btn info small" id="btnExportCSV">Export CSV</button>
+          <label class="btn secondary small" for="importFile">Import CSV/JSON</label>
+          <input type="file" id="importFile" accept=".json,.csv" class="hidden" />
+          <button class="btn warning small" id="btnSeed">Seed Demo Data</button>
+          <button class="btn danger small" id="btnWipe">Wipe All Data</button>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="span-6 card">
+          <h3 style="margin-top:0">Add / Edit Student</h3>
+          <form id="admin-student-form">
+            <div class="input"><label for="adm_studentId">Student ID *</label><input id="adm_studentId" required /></div>
+            <div class="input"><label for="adm_name">Name *</label><input id="adm_name" required /></div>
+            <div class="input"><label for="adm_surname">Surname *</label><input id="adm_surname" required /></div>
+            <div class="input"><label for="adm_form">Form *</label>
+              <select id="adm_form" required>
+                <option value="">Select</option>
+                <option>Form 1</option><option>Form 2</option><option>Form 3</option><option>Form 4</option><option>Lower 6</option><option>Upper 6</option>
+              </select>
+            </div>
+            <div class="input"><label for="adm_password">Password *</label><input id="adm_password" required /></div>
+            <button class="btn small" type="submit">Save Student</button>
+          </form>
+        </div>
+        <div class="span-6 card">
+          <h3 style="margin-top:0">Enter Results</h3>
+          <form id="results-form">
+            <div class="input"><label for="res_studentId">Student ID *</label><input id="res_studentId" required /></div>
+            <div class="input"><label for="res_term">Term *</label>
+              <select id="res_term" required>
+                <option value="">Select Term</option>
+                <option>Term 1</option><option>Term 2</option><option>Term 3</option>
+              </select>
+            </div>
+            <div class="input"><label for="res_year">Year *</label><input id="res_year" type="number" min="2000" max="2100" required /></div>
+            <div class="input">
+              <label>Subjects</label>
+              <div id="subjects-container"></div>
+              <div class="row" style="margin-top:8px">
+                <button class="btn small" type="button" id="add-subject">Add Subject</button>
+                <button class="btn secondary small" type="button" id="clear-subjects">Clear</button>
+              </div>
+            </div>
+            <button class="btn small" type="submit">Save Results</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:10px" >
+        <h3 style="margin-top:0">Students Database</h3>
+        <table class="table" id="admin-students-table">
+            
+          <thead><tr><th>Student ID</th><th>Name</th><th>Surname</th><th>Form</th><th>Actions</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container center">
+      © <span id="year"></span> J.Z MOYO ZIMFEP HIGH SCHOOL
+       </div>
+  </footer>
+
+  <script>
+    // Simple in-browser database using IndexedDB
+    const DB_NAME = 'jz-moyo-db';
+    const DB_VERSION = 1;
+    let db;
+
+    function openDB(){
+      return new Promise((resolve,reject)=>{
+        const req = indexedDB.open(DB_NAME, DB_VERSION);
+        req.onupgradeneeded = (e)=>{
+          const db = e.target.result;
+          if(!db.objectStoreNames.contains('students')){
+            const s = db.createObjectStore('students',{keyPath:'studentId'});
+          }
+          if(!db.objectStoreNames.contains('results')){
+            const r = db.createObjectStore('results',{keyPath:['studentId','term','year']});
+          }
+          if(!db.objectStoreNames.contains('applications')){
+            db.createObjectStore('applications',{keyPath:'id', autoIncrement:true});
+          }
+        };
+        req.onsuccess = ()=>{ db = req.result; resolve(db); };
+        req.onerror = ()=>reject(req.error);
+      });
+    }
+    function tx(store, mode='readonly'){
+      return db.transaction(store, mode).objectStore(store);
+    }
+    function put(store, val){
+      return new Promise((res,rej)=>{ const r = tx(store,'readwrite').put(val); r.onsuccess=()=>res(); r.onerror=()=>rej(r.error); });
+    }
+    function get(store, key){
+      return new Promise((res,rej)=>{ const r = tx(store).get(key); r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); });
+    }
+    function getAll(store){
+      return new Promise((res,rej)=>{ const r = tx(store).getAll(); r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); });
+    }
+    function del(store, key){
+      return new Promise((res,rej)=>{ const r = tx(store,'readwrite').delete(key); r.onsuccess=()=>res(); r.onerror=()=>rej(r.error); });
+    }
+
+    // Routing
+    const routes = ['home','apply','portal'];
+    const navLinks = document.querySelectorAll('[data-route]');
+    const views = {
+      home: document.getElementById('view-home'),
+      apply: document.getElementById('view-apply'),
+      portal: document.getElementById('view-portal'),
+    };
+    function go(route){
+      Object.values(views).forEach(v=>v.classList.add('hidden'));
+      views[route].classList.remove('hidden');
+      navLinks.forEach(a=>a.classList.toggle('active', a.dataset.route===route));
+      window.scrollTo({top:0, behavior:'smooth'});
+      history.replaceState(null,'','#'+route);
+    }
+    navLinks.forEach(a=>a.addEventListener('click', (e)=>{ e.preventDefault(); go(a.dataset.route); }));
+
+    // Application form behavior
+    const formLevel = document.getElementById('formLevel');
+    const uploadHelp = document.getElementById('uploadHelp');
+    const formUploadNote = document.getElementById('formUploadNote');
+    formLevel.addEventListener('change', ()=>{
+      const v = formLevel.value;
+      let msg = '';
+      if(v==='Form 1'){
+        msg = 'Please upload your Grade 7 results (image or PDF).';
+      } else if(['Form 2','Form 3','Form 4'].includes(v)){
+        msg = 'Please upload clear images of your latest report card.';
+      } else if(v==='Lower 6'){
+        msg = 'Please upload your Form 4 (O-Level) results.';
+      } else if(v==='Upper 6'){
+        msg = 'Please upload your Lower 6 report or as requested.';
+      } else {
+        msg = 'Select a Form to see upload requirements.';
+      }
+      uploadHelp.textContent = msg;
+      formUploadNote.textContent = msg;
+    });
+
+    document.getElementById('application-form').addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      const form = e.target;
+      const data = new FormData(form);
+      const files = data.getAll('resultsUpload');
+      // Store minimal metadata; files cannot persist in IndexedDB reliably across browsers for large blobs in this demo
+      const app = {
+        firstName: data.get('firstName'),
+        surname: data.get('surname'),
+        dob: data.get('dob'),
+        phone: data.get('phone'),
+        address: data.get('address'),
+        formLevel: data.get('formLevel'),
+        uploads: Array.from(files).map(f=>({name:f.name, size:f.size, type:f.type})),
+        createdAt: new Date().toISOString()
+      };
+      await put('applications', app);
+      alert('Application submitted successfully. Keep your documents for verification at school.');
+      form.reset();
+      go('home');
+    });
+
+    // Student login
+    const studentLoginForm = document.getElementById('student-login-form');
+    const loginMessage = document.getElementById('loginMessage');
+    const studentResultsCard = document.getElementById('student-results-card');
+    const resultsBody = document.querySelector('#results-table tbody');
+    const studentInfo = document.getElementById('student-info');
+
+    studentLoginForm.addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      loginMessage.textContent = '';
+      resultsBody.innerHTML = '';
+      studentResultsCard.classList.add('hidden');
+
+      const id = document.getElementById('studentId').value.trim();
+      const pw = document.getElementById('studentPassword').value;
+
+      const student = await get('students', id);
+      if(!student){ loginMessage.textContent = 'Student not found.'; return; }
+      if(student.password !== pw){ loginMessage.textContent = 'Incorrect password.'; return; }
+
+      // Fetch latest results; could filter by most recent year/term
+      const allResults = await getAll('results');
+      const rs = allResults.filter(r=>r.studentId===id).sort((a,b)=>{
+        if(a.year!==b.year) return b.year-a.year;
+        return ['Term 3','Term 2','Term 1'].indexOf(a.term) - ['Term 3','Term 2','Term 1'].indexOf(b.term);
+      });
+      if(rs.length===0){
+        loginMessage.textContent = 'No results found yet.';
+        studentResultsCard.classList.remove('hidden');
+        studentInfo.textContent = `${student.name} ${student.surname} • ${student.form}`;
+        return;
+      }
+      const latest = rs[0];
+      studentInfo.textContent = `${student.name} ${student.surname} • ${student.form} • ${latest.term} ${latest.year}`;
+      resultsBody.innerHTML = '';
+      latest.subjects.forEach((s, i)=>{
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>${i+1}</td><td>${s.subject}</td><td>${s.mark}</td><td>${s.symbol}</td>`;
+        resultsBody.appendChild(tr);
+      });
+      studentResultsCard.classList.remove('hidden');
+    });
+
+    // Admin access: hidden shortcut
+    const adminModal = document.getElementById('adminModal');
+    const closeAdmin = document.getElementById('closeAdmin');
+    closeAdmin.addEventListener('click', ()=>adminModal.classList.remove('show'));
+    document.addEventListener('keydown', (e)=>{
+      if(e.ctrlKey && e.shiftKey && e.key.toLowerCase()==='m'){
+        adminModal.classList.add('show');
+        refreshStudentsTable();
+      }
+    });
+    // Mobile alternative: long-press footer
+    let pressTimer;
+    document.querySelector('footer').addEventListener('touchstart', ()=>{
+      pressTimer = setTimeout(()=>{ adminModal.classList.add('show'); refreshStudentsTable(); }, 800);
+    });
+    document.querySelector('footer').addEventListener('touchend', ()=>clearTimeout(pressTimer));
+
+    // Admin: Add/Edit Student
+    document.getElementById('admin-student-form').addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      const student = {
+        studentId: document.getElementById('adm_studentId').value.trim(),
+        name: document.getElementById('adm_name').value.trim(),
+        surname: document.getElementById('adm_surname').value.trim(),
+        form: document.getElementById('adm_form').value,
+        password: document.getElementById('adm_password').value
+      };
+      await put('students', student);
+      alert('Student saved.');
+      e.target.reset();
+      refreshStudentsTable();
+    });
+
+    // Admin: Subjects dynamic list
+    const subjectsContainer = document.getElementById('subjects-container');
+    function addSubjectRow(val={subject:'', mark:'', symbol:''}){
+      const row = document.createElement('div');
+      row.className = 'row';
+      row.style.marginBottom = '6px';
+      row.innerHTML = `
+        <input placeholder="Subject" value="${val.subject||''}" class="subject-name" style="flex:2">
+        <input placeholder="Mark" type="number" min="0" max="100" value="${val.mark||''}" class="subject-mark" style="flex:1">
+        <input placeholder="Symbol (e.g., A, B, C)" value="${val.symbol||''}" class="subject-symbol" style="flex:1">
+        <button type="button" class="btn secondary small remove-subject">Remove</button>
+      `;
+      row.querySelector('.remove-subject').addEventListener('click', ()=>row.remove());
+      subjectsContainer.appendChild(row);
+    }
+    document.getElementById('add-subject').addEventListener('click', ()=>addSubjectRow());
+    document.getElementById('clear-subjects').addEventListener('click', ()=>subjectsContainer.innerHTML='');
+
+    document.getElementById('results-form').addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      const studentId = document.getElementById('res_studentId').value.trim();
+      const term = document.getElementById('res_term').value;
+      const year = parseInt(document.getElementById('res_year').value,10);
+      const subjects = Array.from(subjectsContainer.children).map(row=>{
+        return {
+          subject: row.querySelector('.subject-name').value.trim(),
+          mark: parseInt(row.querySelector('.subject-mark').value,10),
+          symbol: row.querySelector('.subject-symbol').value.trim().toUpperCase()
+        };
+      }).filter(s=>s.subject);
+      if(!subjects.length){ alert('Add at least one subject.'); return; }
+      const rec = {studentId, term, year, subjects};
+      await put('results', rec);
+      alert('Results saved.');
+      e.target.reset();
+      subjectsContainer.innerHTML='';
+    });
+
+    async function refreshStudentsTable(){
+      const tbody = document.querySelector('#admin-students-table tbody');
+      const students = await getAll('students');
+      tbody.innerHTML = '';
+      students.forEach(st=>{
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${st.studentId}</td>
+          <td>${st.name}</td>
+          <td>${st.surname}</td>
+          <td>${st.form}</td>
+          <td>
+            <span class="link-like" data-act="edit" data-id="${st.studentId}">Edit</span> |
+            <span class="link-like" data-act="del" data-id="${st.studentId}">Delete</span>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+      tbody.querySelectorAll('[data-act="edit"]').forEach(a=>{
+        a.addEventListener('click', async ()=>{
+          const st = await get('students', a.dataset.id);
+          if(!st) return;
+          document.getElementById('adm_studentId').value = st.studentId;
+          document.getElementById('adm_name').value = st.name;
+          document.getElementById('adm_surname').value = st.surname;
+          document.getElementById('adm_form').value = st.form;
+          document.getElementById('adm_password').value = st.password;
+          alert('Loaded student into the form. Edit and click Save Student.');
+        });
+      });
+      tbody.querySelectorAll('[data-act="del"]').forEach(a=>{
+        a.addEventListener('click', async ()=>{
+          if(confirm('Delete this student?')){
+            await del('students', a.dataset.id);
+            refreshStudentsTable();
+          }
+        });
+      });
+    }
+
+    // Export / Import to sync with MS Access
+    document.getElementById('btnExportJSON').addEventListener('click', async ()=>{
+      const data = {
+        students: await getAll('students'),
+        results: await getAll('results'),
+        applications: await getAll('applications')
+      };
+      downloadFile(JSON.stringify(data, null, 2), 'jz-moyo-data.json', 'application/json');
+    });
+    document.getElementById('btnExportCSV').addEventListener('click', async ()=>{
+      const students = await getAll('students');
+      const results = await getAll('results');
+      const studentCSV = toCSV(students, ['studentId','name','surname','form','password']);
+      const resultsFlat = results.flatMap(r=>r.subjects.map(s=>({
+        studentId:r.studentId, term:r.term, year:r.year, subject:s.subject, mark:s.mark, symbol:s.symbol
+      })));
+      const resultsCSV = toCSV(resultsFlat, ['studentId','term','year','subject','mark','symbol']);
+      const zipContent = [
+        {name:'students.csv', data: studentCSV},
+        {name:'results.csv', data: resultsCSV},
+      ];
+      // Simple multi-file download approach: bundle into a single text with markers (no zip lib)
+      const bundle = zipContent.map(f=>`---FILE:${f.name}---\n${f.data}`).join('\n');
+      downloadFile(bundle, 'jz-moyo-export.txt', 'text/plain');
+      alert('Exported students.csv and results.csv inside jz-moyo-export.txt. Copy each section into separate CSV files for MS Access.');
+    });
+    document.getElementById('importFile').addEventListener('change', async (e)=>{
+      const file = e.target.files[0];
+      if(!file) return;
+      const text = await file.text();
+      if(file.name.endsWith('.json')){
+        const data = JSON.parse(text);
+        if(data.students){ for(const s of data.students) await put('students', s); }
+        if(data.results){ for(const r of data.results) await put('results', r); }
+        if(data.applications){ for(const a of data.applications) await put('applications', a); }
+        alert('JSON imported.');
+      } else if(file.name.endsWith('.csv')){
+        // Heuristic: detect by header
+        const head = text.split('\n')[0].toLowerCase();
+        if(head.includes('studentid') && head.includes('subject')){
+          // results.csv
+          const rows = parseCSV(text);
+          // Group by studentId+term+year
+          const grouped = {};
+          rows.forEach(r=>{
+            const key = `${r.studentId}|${r.term}|${r.year}`;
+            if(!grouped[key]) grouped[key] = {studentId:r.studentId, term:r.term, year:parseInt(r.year,10), subjects:[]};
+            grouped[key].subjects.push({subject:r.subject, mark:parseInt(r.mark,10), symbol:(r.symbol||'').toUpperCase()});
+          });
+          for(const rec of Object.values(grouped)) await put('results', rec);
+          alert('Results CSV imported.');
+        } else {
+          // students.csv
+          const rows = parseCSV(text);
+          for(const r of rows){
+            await put('students', {studentId:r.studentId, name:r.name, surname:r.surname, form:r.form, password:r.password});
+          }
+          alert('Students CSV imported.');
+        }
+      } else {
+        alert('Unsupported file type.');
+      }
+      refreshStudentsTable();
+      e.target.value = '';
+    });
+
+    function toCSV(rows, cols){
+      const esc = (v)=>`"${String(v??'').replace(/"/g,'""')}"`;
+      const header = cols.join(',');
+      const body = rows.map(r=>cols.map(c=>esc(r[c])).join(',')).join('\n');
+      return header+'\n'+body;
+    }
+    function parseCSV(text){
+      // Simple CSV parser for comma-separated with quotes
+      const lines = text.trim().split(/\r?\n/);
+      const headers = splitCSVLine(lines.shift());
+      return lines.filter(l=>l.trim().length).map(line=>{
+        const cells = splitCSVLine(line);
+        const obj = {};
+        headers.forEach((h,i)=>obj[h.trim()] = cells[i]?.trim() ?? '');
+        return obj;
+      });
+    }
+    function splitCSVLine(line){
+      const out=[]; let cur=''; let q=false;
+      for(let i=0;i<line.length;i++){
+        const ch=line[i];
+        if(q){
+          if(ch==='"' && line[i+1]==='"'){ cur+='"'; i++; }
+          else if(ch==='\"'){ /* ignore */ }
+          else if(ch==='\"'){ /* fallback */ }
+        }
+        if(ch==='\"'){
+          q=!q;
+        } else if(ch===',' && !q){
+          out.push(cur); cur='';
+        } else {
+          cur+=ch;
+        }
+      }
+      out.push(cur);
+      return out;
+    }
+    function downloadFile(content, filename, type){
+      const blob = new Blob([content], {type});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = filename; a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    // Seed / wipe
+    document.getElementById('btnSeed').addEventListener('click', async ()=>{
+      if(!confirm('Seed demo data?')) return;
+      await put('students', {studentId:'JZ001', name:'Tinashe', surname:'Ndlovu', form:'Form 4', password:'1234'});
+      await put('students', {studentId:'JZ002', name:'Rudo', surname:'Moyo', form:'Lower 6', password:'abcd'});
+      await put('results', {studentId:'JZ001', term:'Term 2', year:2025, subjects:[
+        {subject:'Mathematics', mark:78, symbol:'A'},
+        {subject:'English', mark:66, symbol:'B'},
+        {subject:'Geography', mark:72, symbol:'A'},
+      ]});
+      await put('results', {studentId:'JZ002', term:'Term 2', year:2025, subjects:[
+        {subject:'Accounts', mark:81, symbol:'A'},
+        {subject:'Business Studies', mark:74, symbol:'A'},
+      ]});
+      alert('Demo data seeded.');
+      refreshStudentsTable();
+    });
+    document.getElementById('btnWipe').addEventListener('click', async ()=>{
+      if(!confirm('Delete ALL local data?')) return;
+      await new Promise((res,rej)=>{
+        const t1 = db.transaction('students','readwrite'); t1.objectStore('students').clear();
+        t1.oncomplete=()=>{
+          const t2 = db.transaction('results','readwrite'); t2.objectStore('results').clear();
+          t2.oncomplete=()=>{
+            const t3 = db.transaction('applications','readwrite'); t3.objectStore('applications').clear();
+            t3.oncomplete=()=>res();
+          };
+        };
+      });
+      alert('All data cleared.');
+      refreshStudentsTable();
+    });
+
+    // Init
+    (async function init(){
+      await openDB();
+      const hash = location.hash.replace('#','');
+      go(routes.includes(hash)?hash:'home');
+      document.getElementById('year').textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>
